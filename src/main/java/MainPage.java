@@ -20,6 +20,9 @@ public class MainPage {
     @FindBy(xpath = "//a[@href='/account']")
     private WebElement personalAccountButton;
 
+    @FindBy(xpath = "//button[contains(text(),'Оформить заказ')]")
+    private WebElement orderButton;
+
     @FindBy(xpath = "//span[text()='Булки']")
     private WebElement bunsTab;
 
@@ -34,59 +37,56 @@ public class MainPage {
 
     public MainPage(WebDriver driver) {
         this.driver = driver;
-        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         PageFactory.initElements(driver, this);
     }
 
     @Step("Клик по кнопке «Войти в аккаунт»")
     public LoginPage clickLoginButton() {
         wait.until(ExpectedConditions.elementToBeClickable(loginButton)).click();
-        sleep(1000);
         return new LoginPage(driver);
     }
 
     @Step("Клик по кнопке «Личный кабинет»")
     public LoginPage clickPersonalAccountButton() {
         wait.until(ExpectedConditions.elementToBeClickable(personalAccountButton)).click();
-        sleep(1000);
         return new LoginPage(driver);
     }
 
     @Step("Клик по вкладке «Булки»")
-    public void clickBunsTab() {
+    public MainPage clickBunsTab() {
         wait.until(ExpectedConditions.elementToBeClickable(bunsTab)).click();
-        sleep(1000);
+        return this;
     }
 
     @Step("Клик по вкладке «Соусы»")
-    public void clickSaucesTab() {
+    public MainPage clickSaucesTab() {
         wait.until(ExpectedConditions.elementToBeClickable(saucesTab)).click();
-        sleep(1000);
+        return this;
     }
 
     @Step("Клик по вкладке «Начинки»")
-    public void clickFillingsTab() {
+    public MainPage clickFillingsTab() {
         wait.until(ExpectedConditions.elementToBeClickable(fillingsTab)).click();
-        sleep(1000);
+        return this;
     }
 
     @Step("Проверка активности вкладки «{tabName}»")
     public boolean isTabActive(String tabName) {
         try {
-            WebElement tab = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                    By.xpath(String.format(ACTIVE_TAB, tabName))));
-            sleep(800);
-            return tab.isDisplayed();
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(
+                    By.xpath(String.format(ACTIVE_TAB, tabName)))).isDisplayed();
         } catch (Exception e) {
             return false;
         }
     }
 
-    private void sleep(int ms) {
+    @Step("Проверка отображения кнопки «Оформить заказ»")
+    public boolean isOrderButtonDisplayed() {
         try {
-            Thread.sleep(ms);
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
+            return wait.until(ExpectedConditions.visibilityOf(orderButton)).isDisplayed();
+        } catch (Exception e) {
+            return false;
         }
     }
 }

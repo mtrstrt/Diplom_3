@@ -28,10 +28,23 @@ public class LoginPage {
     @FindBy(xpath = "//a[contains(text(),'Восстановить пароль')]")
     private WebElement forgotPasswordLink;
 
+    @FindBy(xpath = "//h2[text()='Вход']")
+    private WebElement loginHeader;
+
     public LoginPage(WebDriver driver) {
         this.driver = driver;
-        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         PageFactory.initElements(driver, this);
+    }
+
+    @Step("Проверка, что открыта страница входа")
+    public boolean isOpened() {
+        try {
+            wait.until(ExpectedConditions.urlContains("/login"));
+            return wait.until(ExpectedConditions.visibilityOf(loginHeader)).isDisplayed();
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     @Step("Ввод email: {email}")

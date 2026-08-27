@@ -33,7 +33,7 @@ public class RegisterPage {
 
     public RegisterPage(WebDriver driver) {
         this.driver = driver;
-        this.wait   = new WebDriverWait(driver, Duration.ofSeconds(10));
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
         PageFactory.initElements(driver, this);
     }
 
@@ -67,9 +67,6 @@ public class RegisterPage {
         return new LoginPage(driver);
     }
 
-    /**
-     * Регистрация с ожиданием ошибки (пароль < 6 символов).
-     */
     @Step("Отправка формы с некорректными данными")
     public RegisterPage submitExpectingError() {
         wait.until(ExpectedConditions.elementToBeClickable(registerButton)).click();
